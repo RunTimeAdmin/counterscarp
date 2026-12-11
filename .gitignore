@@ -53,8 +53,15 @@ vulnerability_trends.md
 uploads/
 
 # Local environment secrets (API keys)
-.env.virtuals
-data/.env.local
+.env
+.env.*
+**/.env
+**/.env.*
+# Keep the committed templates
+!.env.example
+!.env.*.example
+!**/.env.example
+!**/.env.*.example
 
 # Payment and license enforcement (private — not distributed publicly)
 license_manager.py
