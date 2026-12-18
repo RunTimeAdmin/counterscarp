@@ -1,16 +1,55 @@
 # Scarpshield (Counterscarp&#8482; Engine)
 
-**Production-ready smart contract security platform — 21 integrated analyzers, configurable rules, and professional audit reports.**
-
-> Scarpshield is the unified product brand; `counterscarp-engine` is the package/CLI distribution.
-
-> One command. Client-ready deliverables.
-
 [![PyPI](https://img.shields.io/pypi/v/counterscarp-engine)](https://pypi.org/project/counterscarp-engine/)
 [![Python](https://img.shields.io/pypi/pyversions/counterscarp-engine)](https://pypi.org/project/counterscarp-engine/)
 [![License](https://img.shields.io/pypi/l/counterscarp-engine)](https://pypi.org/project/counterscarp-engine/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![codecov](https://codecov.io/gh/RunTimeAdmin/counterscarp/branch/main/graph/badge.svg)](https://codecov.io/gh/RunTimeAdmin/counterscarp)
+
+One command runs Slither and its own pattern rules over your Solidity (plus Aderyn, Mythril and Medusa when you turn
+them on), then writes one remediation plan that says which analyzers ran, which failed and which were skipped.
+
+Run Slither and Aderyn by hand and you get two reports in two formats, with nothing that tells you a third tool never
+ran. Counterscarp puts every analyzer's findings in one list sorted by severity and adds an Analyzer Coverage table.
+A tool that is missing or broken shows up as FAILED or Skipped, never as a clean pass (`tests/test_report_honesty.py`
+holds the reports to that). Given this contract:
+
+```solidity
+function withdraw(uint256 amount) external {
+    require(tx.origin == owner, "not owner");
+    payable(msg.sender).call{value: amount}("");
+}
+```
+
+`counterscarp --target ./contracts --report` writes an `ACTION_PLAN.md` that opens with this (excerpt, from a machine
+with no Slither installed):
+
+| # | Severity | Issue | Location |
+|---|----------|-------|----------|
+| 1 | CRITICAL | UNCHECKED_EXTERNAL_CALL | Vault.sol:14 |
+| 2 | HIGH | TX_ORIGIN_USAGE | Vault.sol:13 |
+
+| Analyzer | Status |
+|----------|--------|
+| Slither (Static Analysis) | **FAILED** |
+| Heuristic Scanner | Completed |
+| Aderyn (Static Analysis) | Skipped (not enabled) |
+| Mythril (Symbolic) | Skipped (not enabled) |
+
+Below the tables, the plan warns that Slither did not complete and gives its install command.
+
+Licensed tiers add Solana/Anchor rules (`--solana-root`), a match against known protocols such as Uniswap V2 and
+Compound V2 (`--fingerprint`), a scan back through git history (`--history`), and HTML, SARIF and PDF reports. The free
+Community tier writes the Markdown plan and report. Analysis runs on your machine, and the threat intel ships with the package.
+Treat the output as a triage queue for manual review, not as an audit. Source is under the Business Source License 1.1.
+
+```bash
+pip install counterscarp-engine
+counterscarp --target ./contracts --report --output-dir ./reports
+```
+
+The package and CLI also install as `scarpshield`. The separate [ScarpShield](https://github.com/RunTimeAdmin/ScarpShield)
+repo is the on-chain monitor, not this engine.
 
 ---
 
