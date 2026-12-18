@@ -1150,6 +1150,28 @@ def _validate_scan_cli_paths(args: argparse.Namespace) -> None:
             sys.exit(1)
 
 
+DEV_MODE_ENV = "COUNTERSCARP_DEV"
+
+
+def _resolve_dev_mode(requested: bool, environ: Optional[Dict[str, str]] = None) -> bool:
+    """Return True only when --dev is passed AND COUNTERSCARP_DEV=1 is set.
+
+    ``--dev`` bypasses every license gate. On its own it used to unlock all
+    paid features for anyone who read ``--help``. It now needs the
+    environment variable as well, so it stays a deliberate developer switch.
+    """
+    if not requested:
+        return False
+    env = os.environ if environ is None else environ
+    if env.get(DEV_MODE_ENV) == "1":
+        return True
+    logger.warning(
+        "--dev ignored: set %s=1 to use development mode. Running with your license tier.",
+        DEV_MODE_ENV,
+    )
+    return False
+
+
 def main() -> None:
     """Main entry point for the Counterscarp orchestrator.
 
@@ -1315,7 +1337,8 @@ def main() -> None:
     parser.add_argument(
         "--dev",
         action="store_true",
-        help="Development mode — bypass license tier restrictions for local testing",
+        # Hidden: only honored with COUNTERSCARP_DEV=1 (see _resolve_dev_mode).
+        help=argparse.SUPPRESS,
     )
     parser.add_argument(
         "--doctor",
@@ -1323,6 +1346,7 @@ def main() -> None:
         help="Run environment diagnostics — check all external tool dependencies",
     )
     args = parser.parse_args()
+    args.dev = _resolve_dev_mode(args.dev)
 
     # --- Doctor mode (no --target needed) ---
     if args.doctor:
