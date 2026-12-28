@@ -53,18 +53,6 @@ repo is the on-chain monitor, not this engine.
 
 ---
 
-## Current Status (May 2026)
-
-- Runtime image hardening is complete with a multi-stage Docker build and reduced runtime surface.
-- Container security guardrails are in place: CI blocks non-base `critical`/`high` image findings.
-- Base-image CVEs are tracked through a documented allowlist and periodic review policy.
-- Medusa is currently optional and auto-skipped in containers if unavailable, with a clear runtime warning.
-- Remaining operational follow-up: ensure GitHub Actions billing is active and set `SNYK_TOKEN` / `SNYK_ORG` secrets for CI execution.
-
-See `docs/CURRENT_STATUS.md` for operational details and next actions.
-
----
-
 ## Installation
 
 ```bash
@@ -128,7 +116,7 @@ docker run --rm \
   --target /scan --output-dir /output --report
 ```
 
-Mount a host directory to `/output` and pass `--output-dir /output` so reports survive `--rm` container teardown. See [QUICKSTART.md](QUICKSTART.md) for full Docker setup.
+Mount a host directory to `/output` and pass `--output-dir /output` so reports survive `--rm` container teardown. The image doesn't include Medusa, so `--medusa` prints a warning there and is skipped. See [QUICKSTART.md](QUICKSTART.md) for full Docker setup.
 
 ---
 
@@ -179,20 +167,7 @@ Launches a local Tkinter desktop interface. Provides 12 analyzer toggles for gra
 
 ### Approach
 
-Static regex-based pattern matching against Rust source files. Scans all `.rs` files, excluding the `/target` directory.
-
-### Known Limitations
-
-- **Single-file analysis** — no cross-contract taint tracking across Rust modules
-- **Regex-based** — no data-flow or symbolic execution analysis
-- **Anchor-focused** — raw Solana SDK (non-Anchor) coverage is lighter
-- **No CPI tracing** — cross-program invocation paths are not traced across program boundaries
-
-### Roadmap (v5.x)
-
-- Cross-file CPI tracing
-- Expanded raw Solana SDK patterns
-- Integration with Anchor's built-in verification tools
+Static regex-based pattern matching against Rust source files. Scans all `.rs` files, excluding the `/target` directory. The rules are written for Anchor programs and match one file at a time, so they don't follow a cross-program call from one file into another.
 
 ---
 
@@ -267,17 +242,13 @@ Create an account at [app.counterscarp.io](https://app.counterscarp.io) using Go
 |----------|-------------|
 | **[QUICKSTART.md](QUICKSTART.md)** | Full install, config reference, CI/CD, offline setup, troubleshooting |
 | **[docs/CI_REUSABLE_GITHUB.md](docs/CI_REUSABLE_GITHUB.md)** | Reusable GitHub PR security workflow and drop-in integration model |
-| **[docs/CI_REUSABLE_V1_RELEASE_PLAN.md](docs/CI_REUSABLE_V1_RELEASE_PLAN.md)** | Release/tag strategy and compatibility contract for reusable CI v1 |
 | **[docs/CONFIGURATION.md](docs/CONFIGURATION.md)** | Complete config reference (`scarpshield.toml` preferred, `counterscarp.toml` supported) |
 | **[docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md)** | All CLI flags and examples |
 | **[docs/WEB_APP_GUIDE.md](docs/WEB_APP_GUIDE.md)** | Self-hosted web interface |
 | **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** | Production server setup |
 | **[docs/SELF_HOSTED_ENTERPRISE_BLUEPRINT.md](docs/SELF_HOSTED_ENTERPRISE_BLUEPRINT.md)** | Enterprise self-hosted profiles (single-node, HA, air-gapped) and control checklist |
 | **[docs/ENTERPRISE_CHECK_PROVIDER_API.md](docs/ENTERPRISE_CHECK_PROVIDER_API.md)** | Extension contract for proprietary checks, provenance, and audit evidence |
-| **[docs/SOLANA_GAP_MATRIX.md](docs/SOLANA_GAP_MATRIX.md)** | Solana coverage gaps, roadmap priorities, and acceptance criteria |
-| **[docs/IMPLEMENTATION_BACKLOG_P0_P1.md](docs/IMPLEMENTATION_BACKLOG_P0_P1.md)** | Ready-to-create P0/P1 engineering backlog with acceptance criteria |
 | **[docs/SECURITY_CONTAINER_ALLOWLIST.md](docs/SECURITY_CONTAINER_ALLOWLIST.md)** | Container CVE allowlist scope and guardrail policy |
-| **[docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md)** | Current hardening status, known blockers, and immediate next steps |
 | **[CONTRIBUTING.md](CONTRIBUTING.md)** | Adding rules and integrations |
 
 ---

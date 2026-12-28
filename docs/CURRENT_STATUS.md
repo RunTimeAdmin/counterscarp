@@ -31,5 +31,4 @@ Last updated: 2026-05-20
 
 ## Documentation Sync
 
-- README status section reflects current hardening and CI guardrail state.
 - GitHub Wiki Home page should mirror this status and link to the allowlist policy.
