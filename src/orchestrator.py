@@ -17,6 +17,7 @@ from path_security import (
     sanitize_scan_target,
     sanitize_project_slug,
 )
+from engine_paths import ENGINE_ROOT
 from exceptions import CounterscarpValidationError
 from counterscarp_core.severity import SEVERITY_RANK, Severity, sort_findings
 
@@ -1400,7 +1401,7 @@ def main() -> None:
     # --- Data freshness check (warn if databases are stale) ---
     try:
         from signature_updater import check_data_freshness
-        _data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+        _data_dir = str(ENGINE_ROOT / "data")
         check_data_freshness(data_dir=_data_dir, warn_days=90)
     except Exception:
         pass  # Non-fatal — never block a scan
@@ -1466,11 +1467,10 @@ def main() -> None:
     _raw_proj = args.project_name or (os.path.basename(os.path.abspath(args.target)) if args.target else "scan")
     _proj_slug = sanitize_project_slug(_raw_proj)
     _session_short = str(state_mgr.session_id)[:8]
-    _engine_root = Path(os.path.dirname(os.path.abspath(__file__)))
     if args.output_dir:
         _reports_base = sanitize_output_path(args.output_dir)
     else:
-        _reports_base = _engine_root / "reports"
+        _reports_base = ENGINE_ROOT / "reports"
     scan_output_dir = _reports_base / f"{_proj_slug}_{_scan_date_str}_{_session_short}"
     scan_output_dir.mkdir(parents=True, exist_ok=True)
     logger.info("Per-scan output directory: %s", scan_output_dir)

@@ -48,7 +48,7 @@ pip install -e ".[dev]"
 
 # 4. Verify installation
 counterscarp-engine --help
-# Or: python orchestrator.py --help
+# Or: python src/orchestrator.py --help
 ```
 
 ### Running Tests
@@ -71,7 +71,7 @@ pytest -v
 
 ## How to Add a New Heuristic Rule
 
-Heuristic rules are defined in [`heuristic_scanner.py`](heuristic_scanner.py). Each rule detects a specific vulnerability pattern using regular expressions.
+Heuristic rules are defined in [`heuristic_scanner.py`](src/heuristic_scanner.py). Each rule detects a specific vulnerability pattern using regular expressions.
 
 ### Understanding the `HeuristicRule` Dataclass
 
@@ -147,13 +147,13 @@ The scanner automatically filters out matches that occur in:
 - Multi-line comments (`/* */`)
 - String literals (`"..."` or `'...'`)
 
-This is handled by the [`is_in_code_context()`](heuristic_scanner.py#L253) and [`is_in_multiline_comment()`](heuristic_scanner.py#L300) functions. You don't need to modify these unless you're adding new context types.
+This is handled by the [`is_in_code_context()`](src/heuristic_scanner.py#L253) and [`is_in_multiline_comment()`](src/heuristic_scanner.py#L300) functions. You don't need to modify these unless you're adding new context types.
 
 ### Testing Your Rule
 
 ```python
 # Test the rule manually
-python heuristic_scanner.py /path/to/test/contracts --config counterscarp-pr.toml
+python src/heuristic_scanner.py /path/to/test/contracts --config counterscarp-pr.toml
 
 # Or write a unit test
 def test_my_new_rule():
@@ -166,7 +166,7 @@ def test_my_new_rule():
 
 ## How to Integrate a Custom Static Analyzer
 
-You can integrate external static analysis tools by following the wrapper pattern used by existing analyzers like [`aderyn_wrapper.py`](aderyn_wrapper.py).
+You can integrate external static analysis tools by following the wrapper pattern used by existing analyzers like [`aderyn_wrapper.py`](src/aderyn_wrapper.py).
 
 ### Pattern to Follow
 
@@ -418,7 +418,7 @@ def test_tx_origin_detection(temp_sol_file, mock_config):
 
 ### Custom Exception Hierarchy
 
-All exceptions are defined in [`exceptions.py`](exceptions.py):
+All exceptions are defined in [`exceptions.py`](src/exceptions.py):
 
 ```
 CounterscarfError (base)
@@ -473,7 +473,7 @@ Features:
 
 ### Logging Conventions
 
-Use the centralized logger from [`logger.py`](logger.py):
+Use the centralized logger from [`logger.py`](src/logger.py):
 
 ```python
 from logger import get_logger
@@ -602,15 +602,15 @@ The following environment variables are supported:
 # Debug logging to file
 export COUNTERSCARP_LOG_LEVEL=DEBUG
 export COUNTERSCARP_LOG_FILE=/var/log/counterscarp.log
-python orchestrator.py --target ./contracts
+python src/orchestrator.py --target ./contracts
 
 # JSON format for structured logging
 export COUNTERSCARP_LOG_FORMAT=json
-python orchestrator.py --target ./contracts 2>&1 | jq
+python src/orchestrator.py --target ./contracts 2>&1 | jq
 
 # OpenAI for exploit generation
 export OPENAI_API_KEY="sk-..."
-python exploit_generator.py --finding-json findings.json
+python src/exploit_generator.py --finding-json findings.json
 ```
 
 ---

@@ -99,6 +99,7 @@ scarpshield-generate-pipeline = "pipeline_generator:main"
 # Migrated from pytest.ini - this file can now be removed
 # Original pytest.ini location: pytest.ini
 testpaths = ["tests"]
+pythonpath = [".", "src"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
@@ -115,6 +116,7 @@ markers = [
 
 [tool.setuptools]
 include-package-data = true
+package-dir = { "" = "src", webapp = "webapp", phases = "phases", counterscarp_core = "counterscarp_core" }
 packages = [
     "webapp",
     "webapp.routes",
@@ -160,6 +162,7 @@ py-modules = [
     "protocol_db",
     "plugin_manager",
     "path_security",
+    "engine_paths",
     "license_manager",
     "doctor",
     "state_manager",

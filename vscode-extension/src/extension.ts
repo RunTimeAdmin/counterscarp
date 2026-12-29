@@ -57,7 +57,7 @@ async function analyzeContract(document?: vscode.TextDocument) {
     const enginePath = config.get<string>('enginePath') || '';
     
     // Run heuristic scanner
-    const scannerPath = path.join(enginePath, 'heuristic_scanner.py');
+    const scannerPath = path.join(enginePath, 'src', 'heuristic_scanner.py');
 
     execFile(pythonPath, [scannerPath, filePath], (error, stdout, stderr) => {
         if (error && error.code !== 1) {  // Code 1 = findings detected
@@ -135,7 +135,7 @@ async function runLiarDetector() {
     const pythonPath = config.get<string>('pythonPath') || 'python3';
     const enginePath = config.get<string>('enginePath') || '';
     
-    const liarPath = path.join(enginePath, 'intent_check.py');
+    const liarPath = path.join(enginePath, 'src', 'intent_check.py');
 
     vscode.window.showInformationMessage('🤥 Running Liar Detector...');
 
@@ -166,7 +166,7 @@ async function showAccessMatrix() {
     const pythonPath = config.get<string>('pythonPath') || 'python3';
     const enginePath = config.get<string>('enginePath') || '';
     
-    const matrixPath = path.join(enginePath, 'access_matrix.py');
+    const matrixPath = path.join(enginePath, 'src', 'access_matrix.py');
 
     vscode.window.showInformationMessage('🛡️ Generating Access Matrix...');
 

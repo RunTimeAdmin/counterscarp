@@ -126,7 +126,7 @@ jobs:
           python -c "from report_generator import generate_pdf_report; print('PDF generator OK')"
       - name: Run mypy
         run: |
-          mypy *.py webapp/*.py --ignore-missing-imports
+          mypy src/*.py webapp/*.py --ignore-missing-imports
 
   # ========================================
   # CONTAINER SECURITY GUARDRAIL
@@ -223,7 +223,7 @@ jobs:
         id: blocker_scan
         run: |
           if [ -d "./contracts" ]; then
-            python orchestrator.py --target ./contracts --config counterscarp-pr.toml --report > scan_output.txt 2>&1 || true
+            python src/orchestrator.py --target ./contracts --config counterscarp-pr.toml --report > scan_output.txt 2>&1 || true
           else
             echo "No contracts directory found, skipping analysis" > scan_output.txt
           fi
@@ -343,7 +343,7 @@ jobs:
         id: liar_blockers
         run: |
           if [ -d "./contracts" ]; then
-            find ./contracts -name "*.sol" -exec python intent_check.py {} \; > liar_output.txt 2>&1 || true
+            find ./contracts -name "*.sol" -exec python src/intent_check.py {} \; > liar_output.txt 2>&1 || true
           else
             echo "No contracts directory found, skipping Liar Detector" > liar_output.txt
           fi
@@ -366,7 +366,7 @@ jobs:
           if [ -n "$CHANGED_SOL" ]; then
             for file in $CHANGED_SOL; do
               if git show origin/main:$file > old_version.sol 2>/dev/null; then
-                python upgrade_diff.py old_version.sol $file >> upgrade_output.txt 2>&1 || true
+                python src/upgrade_diff.py old_version.sol $file >> upgrade_output.txt 2>&1 || true
               fi
             done
             
@@ -440,7 +440,7 @@ jobs:
         continue-on-error: true
         run: |
           if [ -d "./contracts" ]; then
-            python heuristic_scanner.py ./contracts --config counterscarp-pr.toml > advisory_output.txt 2>&1 || true
+            python src/heuristic_scanner.py ./contracts --config counterscarp-pr.toml > advisory_output.txt 2>&1 || true
           else
             echo "No contracts directory found, skipping heuristics" > advisory_output.txt
           fi
@@ -465,7 +465,7 @@ jobs:
         continue-on-error: true
         run: |
           if [ -d "./contracts" ]; then
-            find ./contracts -name "*.sol" -exec python access_matrix.py {} \; > access_output.txt 2>&1 || true
+            find ./contracts -name "*.sol" -exec python src/access_matrix.py {} \; > access_output.txt 2>&1 || true
             grep 'MEDIUM' access_output.txt >> advisories.txt || true
           else
             echo "No contracts directory found, skipping access matrix" > access_output.txt
@@ -548,7 +548,7 @@ jobs:
       - name: Run Solana Analyzer
         run: |
           if [ -d "./programs" ]; then
-            python solana_analyzer.py ./programs > solana-report.txt
+            python src/solana_analyzer.py ./programs > solana-report.txt
           else
             echo "No programs directory found, skipping Solana analysis" > solana-report.txt
           fi
@@ -589,5 +589,5 @@ jobs:
           for file in ${{ steps.changes.outputs.changed_files }}; do
             # Compare with main branch version
             git show origin/main:$file > old_version.sol
-            python upgrade_diff.py old_version.sol $file || echo "Upgrade issues detected!"
+            python src/upgrade_diff.py old_version.sol $file || echo "Upgrade issues detected!"
           done

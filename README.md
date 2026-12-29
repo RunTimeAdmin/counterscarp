@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/counterscarp-engine)](https://pypi.org/project/counterscarp-engine/)
 [![Python](https://img.shields.io/pypi/pyversions/counterscarp-engine)](https://pypi.org/project/counterscarp-engine/)
-[![License](https://img.shields.io/pypi/l/counterscarp-engine)](https://pypi.org/project/counterscarp-engine/)
+[![License: BUSL-1.1](https://img.shields.io/badge/License-BUSL--1.1-lightgrey.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![codecov](https://codecov.io/gh/RunTimeAdmin/counterscarp/branch/main/graph/badge.svg)](https://codecov.io/gh/RunTimeAdmin/counterscarp)
 
@@ -87,7 +87,7 @@ pip install "counterscarp-engine[pdf]"
 
 This installs [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf) for converting HTML audit reports to branded, print-ready PDFs with custom logos.
 
-See **[QUICKSTART.md](QUICKSTART.md)** for Docker setup, optional external tools (Slither, Aderyn, Medusa), and full installation details.
+See **[docs/QUICKSTART.md](docs/QUICKSTART.md)** for Docker setup, optional external tools (Slither, Aderyn, Medusa), and full installation details.
 
 ---
 
@@ -116,7 +116,7 @@ docker run --rm \
   --target /scan --output-dir /output --report
 ```
 
-Mount a host directory to `/output` and pass `--output-dir /output` so reports survive `--rm` container teardown. The image doesn't include Medusa, so `--medusa` prints a warning there and is skipped. See [QUICKSTART.md](QUICKSTART.md) for full Docker setup.
+Mount a host directory to `/output` and pass `--output-dir /output` so reports survive `--rm` container teardown. The image doesn't include Medusa, so `--medusa` prints a warning there and is skipped. See [docs/QUICKSTART.md](docs/QUICKSTART.md) for full Docker setup.
 
 ---
 
@@ -240,7 +240,7 @@ Create an account at [app.counterscarp.io](https://app.counterscarp.io) using Go
 
 | Document | Description |
 |----------|-------------|
-| **[QUICKSTART.md](QUICKSTART.md)** | Full install, config reference, CI/CD, offline setup, troubleshooting |
+| **[docs/QUICKSTART.md](docs/QUICKSTART.md)** | Full install, config reference, CI/CD, offline setup, troubleshooting |
 | **[docs/CI_REUSABLE_GITHUB.md](docs/CI_REUSABLE_GITHUB.md)** | Reusable GitHub PR security workflow and drop-in integration model |
 | **[docs/CONFIGURATION.md](docs/CONFIGURATION.md)** | Complete config reference (`scarpshield.toml` preferred, `counterscarp.toml` supported) |
 | **[docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md)** | All CLI flags and examples |

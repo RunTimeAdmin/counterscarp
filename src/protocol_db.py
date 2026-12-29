@@ -13,6 +13,7 @@ import logging
 from typing import List, Dict, Any, Optional
 
 # Import exceptions (core module — must always be available)
+from engine_paths import ENGINE_ROOT
 from exceptions import CounterscarpConfigError, CounterscarpValidationError
 
 # Import logger with fallback
@@ -84,8 +85,8 @@ class ProtocolFingerprint:
         )
 
 
-# Path to the bundled JSON fingerprint database (relative to this file)
-_FINGERPRINT_DB_PATH = str(Path(__file__).parent / "data" / "protocol_fingerprints.json")
+# Path to the bundled JSON fingerprint database
+_FINGERPRINT_DB_PATH = str(ENGINE_ROOT / "data" / "protocol_fingerprints.json")
 
 
 def _load_fingerprints_from_json(path: str) -> Optional[List[ProtocolFingerprint]]:
@@ -783,13 +784,13 @@ def load_community_signatures(community_dir: str | None = None) -> List[Protocol
 
     Args:
         community_dir: Path to the community signatures directory.
-            Defaults to ``data/community_signatures/`` relative to this file.
+            Defaults to the engine's ``data/community_signatures/``.
 
     Returns:
         List of ProtocolFingerprint instances loaded from community files.
     """
     if community_dir is None:
-        community_dir = str(Path(__file__).parent / "data" / "community_signatures")
+        community_dir = str(ENGINE_ROOT / "data" / "community_signatures")
 
     signatures: List[ProtocolFingerprint] = []
     if not Path(community_dir).is_dir():

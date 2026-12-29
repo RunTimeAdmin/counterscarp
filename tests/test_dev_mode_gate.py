@@ -28,7 +28,7 @@ def test_env_alone_does_not_turn_on_dev_mode():
 
 def test_dev_flag_is_not_advertised_in_help():
     out = subprocess.run(
-        [sys.executable, os.path.join(ROOT, "orchestrator.py"), "--help"],
+        [sys.executable, os.path.join(ROOT, "src", "orchestrator.py"), "--help"],
         capture_output=True,
         text=True,
         cwd=ROOT,

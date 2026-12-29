@@ -998,6 +998,8 @@ This prevents unbounded disk growth on long-running VPS deployments without requ
 
 ## Appendix: Module Reference
 
+The modules are in `src/`. The web app is in `webapp/`.
+
 | Module | Purpose | Key Classes/Functions |
 |--------|---------|----------------------|
 | `orchestrator.py` | CLI entry point, pipeline controller | `main()`, `generate_markdown_report()` |

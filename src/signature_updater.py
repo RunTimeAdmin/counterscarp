@@ -7,6 +7,8 @@ import logging
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 
+from engine_paths import ENGINE_ROOT
+
 try:
     import requests as _requests
 except ImportError:  # pragma: no cover
@@ -23,7 +25,7 @@ def update_all_signatures(config=None) -> Dict[str, int]:
     """
     results = {"threat_intel_updated": 0, "protocols_updated": 0}
 
-    base_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = str(ENGINE_ROOT)
 
     # 1. Update threat intelligence database
     threat_db_path = os.path.join(base_dir, "data", "threat_intel_db.json")
