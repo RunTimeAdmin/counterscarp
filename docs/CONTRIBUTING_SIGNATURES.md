@@ -118,7 +118,7 @@ After adding your file, verify it loads and matches as expected:
 counterscarp scan ./path/to/contract.sol --fingerprint
 
 # Or run the scanner module directly
-python fingerprint_scanner.py ./path/to/contract.sol
+python src/fingerprint_scanner.py ./path/to/contract.sol
 ```
 
 A successful load is confirmed in the log output:

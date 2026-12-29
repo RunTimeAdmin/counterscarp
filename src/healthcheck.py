@@ -13,6 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from engine_paths import ENGINE_ROOT
+
 # ---------------------------------------------------------------------------
 # Tool command definitions: (command_args, version_regex)
 # ---------------------------------------------------------------------------
@@ -36,7 +38,7 @@ def _load_expected(json_path: Path | None = None) -> dict[str, str]:
     """Load expected versions from tool-versions.json."""
     candidates = [
         json_path,
-        Path(__file__).parent / "tool-versions.json",
+        ENGINE_ROOT / "tool-versions.json",
         Path("/app/tool-versions.json"),
     ]
     for path in candidates:

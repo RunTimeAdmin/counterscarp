@@ -18,14 +18,14 @@ import argparse
 import os
 import sys
 from pathlib import Path
-from path_security import sanitize_output_path
 
-# ── Ensure sentinel-engine root is on sys.path when run from any CWD ──────────
+# ── Ensure the engine's modules are on sys.path when run from any CWD ─────────
 _SCRIPT_DIR = Path(__file__).resolve().parent
 _ENGINE_ROOT = _SCRIPT_DIR.parent
-if str(_ENGINE_ROOT) not in sys.path:
-    sys.path.insert(0, str(_ENGINE_ROOT))
+if str(_ENGINE_ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(_ENGINE_ROOT / "src"))
 
+from path_security import sanitize_output_path  # noqa: E402
 from rag_engine import VectorStore, RAGError  # noqa: E402
 
 # ─────────────────────────────────────────────────────────────────────────────

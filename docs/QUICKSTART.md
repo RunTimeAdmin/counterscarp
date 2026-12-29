@@ -1454,11 +1454,11 @@ Operations:
 
 ## Further Reading
 
-- **[docs/CONFIGURATION.md](docs/CONFIGURATION.md)** — Complete config reference (`scarpshield.toml` preferred)
-- **[docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md)** — All flags with examples
-- **[docs/WEB_APP_GUIDE.md](docs/WEB_APP_GUIDE.md)** — Self-hosted web interface
-- **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** — Production server setup
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** — Adding rules and integrations
+- **[CONFIGURATION.md](CONFIGURATION.md)** — Complete config reference (`scarpshield.toml` preferred)
+- **[CLI_REFERENCE.md](CLI_REFERENCE.md)** — All flags with examples
+- **[WEB_APP_GUIDE.md](WEB_APP_GUIDE.md)** — Self-hosted web interface
+- **[DEPLOYMENT.md](DEPLOYMENT.md)** — Production server setup
+- **[CONTRIBUTING.md](../CONTRIBUTING.md)** — Adding rules and integrations
 - **Web app:** https://counterscarp.io
 - **Pricing:** https://counterscarp.io/pricing
 - **Issues:** https://github.com/RunTimeAdmin/counterscarp-engine/issues

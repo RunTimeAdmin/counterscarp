@@ -27,8 +27,8 @@ def _get_engine_version() -> str:
             import tomli as tomllib  # noqa: F811
         except ImportError:
             return "5.1.1"
-    import pathlib
-    toml_path = pathlib.Path(__file__).parent / "pyproject.toml"
+    from engine_paths import ENGINE_ROOT
+    toml_path = ENGINE_ROOT / "pyproject.toml"
     try:
         with open(toml_path, "rb") as f:
             data = tomllib.load(f)

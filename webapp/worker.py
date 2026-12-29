@@ -16,10 +16,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from arq import cron
 from arq.connections import RedisSettings
 
-# Ensure project root is on sys.path so engine modules resolve
+# Ensure the project root and src/ are on sys.path so engine modules resolve
 _project_root = Path(__file__).resolve().parent.parent
-if str(_project_root) not in sys.path:
-    sys.path.insert(0, str(_project_root))
+for _path in (str(_project_root), str(_project_root / "src")):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 from logger import get_logger
 

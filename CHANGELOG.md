@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+- The engine's modules moved from the repository root to `src/`. Import names, the `counterscarp` command and the installed package are unchanged. After pulling this into an existing checkout, run `pip install -e .` again with the extras you use.
+
 ### Security
 - `--dev` no longer unlocks paid features on its own. It now also needs `COUNTERSCARP_DEV=1` in the environment, and it is hidden from `--help`. Without the variable the flag is ignored with a warning and the scan runs at your license tier.
 

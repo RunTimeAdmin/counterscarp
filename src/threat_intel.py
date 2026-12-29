@@ -20,6 +20,7 @@ from pathlib import Path
 import knowledge_fetcher  # EVM intelligence
 import solana_intel       # Solana intelligence
 
+from engine_paths import ENGINE_ROOT
 from logger import get_logger
 from exceptions import CounterscarpAPIError, CounterscarpValidationError
 from path_security import sanitize_cli_path
@@ -41,7 +42,7 @@ def load_bundled_db(db_path: str | None = None) -> list:
     """
     if db_path is None:
         db_path = os.path.join(
-            os.path.dirname(__file__), "data", "threat_intel_db.json"
+            ENGINE_ROOT, "data", "threat_intel_db.json"
         )
     try:
         with open(db_path, "r", encoding="utf-8") as f:
